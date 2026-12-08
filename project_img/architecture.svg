@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3d3"/><stop offset="1" stop-color="#efd2bb"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0cc"/><stop offset="1" stop-color="#f5e3a6"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b3139"/></marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3621"/></marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b3139" flood-opacity=".10"/></filter>
+    <style>
+      .h { font-weight: 650; fill: #1b3139; }
+      .t { fill: #1b3139; }
+      .m { fill: #5a6b72; }
+      .mono { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .pill { fill: #ffffff; stroke: #c9d3d6; }
+      .tag { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12px; fill: #1b3139; }
+    </style>
+  </defs>
+
+  <!-- canvas -->
+  <rect width="1600" height="980" rx="24" fill="#f7f8f6"/>
+
+  <!-- title -->
+  <text x="56" y="70" class="h" font-size="34">E-commerce Lakehouse on Databricks</text>
+  <text x="56" y="102" class="m" font-size="17">Medallion architecture · PySpark · Delta Lake · Auto Loader · Unity Catalog · Azure Data Lake Storage Gen2</text>
+  <g transform="translate(1356,48)">
+    <rect width="190" height="40" rx="20" fill="#ff3621"/>
+    <text x="95" y="26" text-anchor="middle" font-size="15" font-weight="650" fill="#fff">Databricks Workflows</text>
+  </g>
+
+  <!-- orchestration band -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="132" width="1488" height="104" rx="16" fill="#ffffff" stroke="#e3e7e5"/>
+  </g>
+  <text x="80" y="160" class="mono m" font-size="12" letter-spacing="1.5">ORCHESTRATION · DATABRICKS JOB</text>
+  <g font-size="14">
+    <g transform="translate(80,176)"><rect class="pill" width="250" height="44" rx="10"/><text x="16" y="20" class="h">1 · Parameters</text><text x="16" y="36" class="mono m" font-size="11.5">taskValues: 8 datasets</text></g>
+    <g transform="translate(400,176)"><rect width="330" height="44" rx="10" fill="url(#bronze)" stroke="#c98b5e"/><text x="16" y="20" class="h">2 · For each → Bronze_Layer</text><text x="16" y="36" class="mono m" font-size="11.5">file_name widget · 8 runs</text></g>
+    <g transform="translate(800,176)"><rect width="250" height="44" rx="10" fill="url(#silver)" stroke="#9aa5ad"/><text x="16" y="20" class="h">3 · Silver_Layer</text><text x="16" y="36" class="mono m" font-size="11.5">depends on Bronze</text></g>
+    <g transform="translate(1120,176)"><rect width="250" height="44" rx="10" fill="url(#gold)" stroke="#c9a227"/><text x="16" y="20" class="h">4 · Gold_Layer</text><text x="16" y="36" class="mono m" font-size="11.5">depends on Silver</text></g>
+    <path d="M330 198H392" stroke="#ff3621" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <path d="M730 198H792" stroke="#ff3621" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <path d="M1050 198H1112" stroke="#ff3621" stroke-width="2" marker-end="url(#arrowRed)"/>
+  </g>
+
+  <!-- main flow: 5 columns -->
+  <!-- 1 Source -->
+  <g filter="url(#shadow)"><rect x="56" y="270" width="250" height="440" rx="16" fill="#ffffff" stroke="#e3e7e5"/></g>
+  <text x="76" y="302" class="mono m" font-size="12" letter-spacing="1.5">SOURCE</text>
+  <text x="76" y="330" class="h" font-size="19">ADLS Gen2</text>
+  <text x="76" y="352" class="m" font-size="14">container <tspan class="mono t">source/</tspan> · Parquet</text>
+  <g class="tag">
+    <text x="76" y="392">▸ orders</text><text x="76" y="418">▸ order_items</text><text x="76" y="444">▸ customers</text><text x="76" y="470">▸ products</text>
+    <text x="76" y="496">▸ categories</text><text x="76" y="522">▸ subcategories</text><text x="76" y="548">▸ reviews</text><text x="76" y="574">▸ interactions</text>
+  </g>
+  <text x="76" y="682" class="m" font-size="13">8 datasets, one Bronze run each</text>
+
+  <!-- 2 Bronze -->
+  <g filter="url(#shadow)"><rect x="346" y="270" width="270" height="440" rx="16" fill="url(#bronze)" stroke="#c98b5e"/></g>
+  <text x="366" y="302" class="mono" font-size="12" letter-spacing="1.5" fill="#8a4f24">BRONZE · RAW</text>
+  <text x="366" y="330" class="h" font-size="19">Incremental ingestion</text>
+  <g font-size="14" class="t">
+    <text x="366" y="370">• Auto Loader <tspan class="mono" font-size="12.5">cloudFiles</tspan></text>
+    <text x="366" y="398">• Parquet, <tspan class="mono" font-size="12.5">trigger(once)</tspan></text>
+    <text x="366" y="426">• Schema location per dataset</text>
+    <text x="366" y="454">• Checkpoints for fault tolerance</text>
+    <text x="366" y="482">• Row-count verification</text>
+  </g>
+  <rect x="366" y="512" width="230" height="74" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#c98b5e" stroke-dasharray="4 4"/>
+  <text x="380" y="538" class="mono t" font-size="12.5">bronze/&lt;dataset&gt;</text>
+  <text x="380" y="562" class="mono m" font-size="12">→ bronze.* tables (8)</text>
+  <text x="366" y="682" class="m" font-size="13">Parameterised notebook, run 8×</text>
+
+  <!-- 3 Silver -->
+  <g filter="url(#shadow)"><rect x="656" y="270" width="330" height="440" rx="16" fill="url(#silver)" stroke="#9aa5ad"/></g>
+  <text x="676" y="302" class="mono" font-size="12" letter-spacing="1.5" fill="#4d5a63">SILVER · CLEANED &amp; ENRICHED</text>
+  <text x="676" y="330" class="h" font-size="19">Delta tables · 15</text>
+  <g font-size="13">
+    <text x="676" y="366" class="h">Lookups</text>
+    <text x="676" y="386" class="tag">education_types · marital_statuses</text>
+    <text x="676" y="404" class="tag">order_statuses · payment_methods · brands</text>
+    <text x="676" y="438" class="h">Locations</text>
+    <text x="676" y="458" class="tag">locations · addresses</text>
+    <text x="676" y="492" class="h">Enriched entities</text>
+    <text x="676" y="512" class="tag">products_enriched · customers_enriched</text>
+    <text x="676" y="530" class="tag">categories_ · subcategories_ · reviews_</text>
+    <text x="676" y="564" class="h">Core transactions</text>
+    <text x="676" y="584" class="tag">orders · order_items</text>
+    <text x="676" y="602" class="tag">customer_interactions</text>
+  </g>
+  <text x="676" y="682" class="m" font-size="13">Nulls, types, referential integrity</text>
+
+  <!-- 4 Gold -->
+  <g filter="url(#shadow)"><rect x="1026" y="270" width="300" height="440" rx="16" fill="url(#gold)" stroke="#c9a227"/></g>
+  <text x="1046" y="302" class="mono" font-size="12" letter-spacing="1.5" fill="#7a5d00">GOLD · STAR SCHEMA</text>
+  <text x="1046" y="330" class="h" font-size="19">4 dims · 8 facts</text>
+  <g font-size="13">
+    <text x="1046" y="366" class="h">Dimensions</text>
+    <text x="1046" y="386" class="tag">dim_dates · dim_customers</text>
+    <text x="1046" y="404" class="tag">dim_products · dim_categories</text>
+    <text x="1046" y="440" class="h">Facts</text>
+    <text x="1046" y="460" class="tag">fct_order_details</text>
+    <text x="1046" y="478" class="tag">fct_sales_by_date</text>
+    <text x="1046" y="496" class="tag">fct_sales_by_region</text>
+    <text x="1046" y="514" class="tag">fct_customer_orders</text>
+    <text x="1046" y="532" class="tag">fct_customer_activity</text>
+    <text x="1046" y="550" class="tag">fct_customer_reviews</text>
+    <text x="1046" y="568" class="tag">fct_product_performance</text>
+    <text x="1046" y="586" class="tag">fct_product_interactions</text>
+  </g>
+  <text x="1046" y="682" class="m" font-size="13">Analytics-ready, BI-friendly</text>
+
+  <!-- 5 Consume -->
+  <g filter="url(#shadow)"><rect x="1366" y="270" width="178" height="440" rx="16" fill="#1b3139"/></g>
+  <text x="1386" y="302" class="mono" font-size="12" letter-spacing="1.5" fill="#9fb3ba">CONSUME</text>
+  <text x="1386" y="330" font-size="19" font-weight="650" fill="#ffffff">Analytics</text>
+  <g font-size="14" fill="#e6eef0">
+    <text x="1386" y="372">BI dashboards</text>
+    <text x="1386" y="400">SQL analysis</text>
+    <text x="1386" y="428">Sales trends</text>
+    <text x="1386" y="456">Customer</text><text x="1386" y="474">segments</text>
+    <text x="1386" y="502">Product</text><text x="1386" y="520">performance</text>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#1b3139" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M306 490H338"/>
+    <path d="M616 490H648"/>
+    <path d="M986 490H1018"/>
+    <path d="M1326 490H1358"/>
+  </g>
+
+  <!-- governance & storage band -->
+  <g filter="url(#shadow)"><rect x="56" y="744" width="1488" height="150" rx="16" fill="#ffffff" stroke="#e3e7e5"/></g>
+  <text x="80" y="774" class="mono m" font-size="12" letter-spacing="1.5">GOVERNANCE &amp; STORAGE</text>
+  <!-- Unity Catalog -->
+  <g transform="translate(80,790)">
+    <text y="22" class="h" font-size="16">Unity Catalog</text>
+    <text y="44" class="mono t" font-size="13">databricks_cat_ecom</text>
+    <g transform="translate(0,58)" class="tag">
+      <rect width="86" height="26" rx="13" fill="url(#bronze)" stroke="#c98b5e"/><text x="43" y="17" text-anchor="middle">.bronze</text>
+      <rect x="96" width="86" height="26" rx="13" fill="url(#silver)" stroke="#9aa5ad"/><text x="139" y="17" text-anchor="middle">.silver</text>
+      <rect x="192" width="86" height="26" rx="13" fill="url(#gold)" stroke="#c9a227"/><text x="235" y="17" text-anchor="middle">.gold</text>
+    </g>
+  </g>
+  <!-- Delta Lake -->
+  <g transform="translate(520,790)">
+    <text y="22" class="h" font-size="16">Delta Lake</text>
+    <g font-size="14" class="t">
+      <text y="48">• ACID transactions</text>
+      <text y="72">• Time travel / versioning</text>
+      <text x="220" y="48">• Schema evolution</text>
+      <text x="220" y="72">• Data skipping</text>
+    </g>
+  </g>
+  <!-- ADLS -->
+  <g transform="translate(1040,790)">
+    <text y="22" class="h" font-size="16">Azure Data Lake Storage Gen2</text>
+    <g transform="translate(0,34)" class="tag">
+      <rect width="96" height="26" rx="6" class="pill"/><text x="48" y="17" text-anchor="middle">source/</text>
+      <rect x="106" width="96" height="26" rx="6" class="pill"/><text x="154" y="17" text-anchor="middle">bronze/</text>
+      <rect x="212" width="96" height="26" rx="6" class="pill"/><text x="260" y="17" text-anchor="middle">silver/</text>
+      <rect x="318" width="96" height="26" rx="6" class="pill"/><text x="366" y="17" text-anchor="middle">gold/</text>
+    </g>
+    <text y="88" class="m" font-size="13">abfss:// · service principal access</text>
+  </g>
+
+  <!-- footer -->
+  <text x="56" y="938" class="mono m" font-size="13">github.com/sclauguico/e2e-ecom-databricks-version</text>
+  <text x="1544" y="938" text-anchor="end" class="m" font-size="13">Sandy Lauguico · Data &amp; AI Engineer</text>
+</svg>

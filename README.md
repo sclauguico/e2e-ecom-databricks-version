@@ -1,5 +1,7 @@
 # E-commerce Data Pipeline - Databricks Medallion Architecture
 
+![Architecture: E-commerce lakehouse on Databricks, from ADLS Gen2 through Bronze, Silver and Gold to analytics](project_img/architecture.svg)
+
 A comprehensive data engineering pipeline for e-commerce analytics built on Databricks using PySpark and Delta Lake, implementing the medallion architecture (Bronze → Silver → Gold).
 
 ## Architecture Overview
